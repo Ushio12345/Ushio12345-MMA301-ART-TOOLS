@@ -50,6 +50,8 @@ const buttonStyle = tva({
         "bg-error-500 border-error-300 data-[hover=true]:bg-error-600 data-[hover=true]:border-error-400 data-[active=true]:bg-error-700 data-[active=true]:border-error-500 data-[focus-visible=true]:web:ring-indicator-info",
       default:
         "bg-transparent data-[hover=true]:bg-background-50 data-[active=true]:bg-transparent",
+      light:
+        " bg-secondary-100 data-[hover=true]:bg-primary-500  data-[active=true]:bg-typoraphy-500 border border-gray-100 dark:bg-white",
     },
     variant: {
       link: "px-0",
@@ -130,12 +132,14 @@ const buttonTextStyle = tva({
         "text-success-600 data-[hover=true]:text-success-600 data-[active=true]:text-success-700",
       negative:
         "text-error-600 data-[hover=true]:text-error-600 data-[active=true]:text-error-700",
+      light: " data-[active=true]:text-typography-700 text-primary-500 ",
     },
     variant: {
       link: "data-[hover=true]:underline data-[active=true]:underline",
       outline: "",
       solid:
         "text-typography-0 data-[hover=true]:text-typography-0 data-[active=true]:text-typography-0",
+      light: " data-[active=true]:text-typography-700text-primary-500 ",
     },
     size: {
       xs: "text-xs",

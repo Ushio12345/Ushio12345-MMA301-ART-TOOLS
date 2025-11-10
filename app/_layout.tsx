@@ -1,19 +1,19 @@
+import "react-native-gesture-handler";
 import "@/global.css";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
-import {
-  DarkTheme,
-  DefaultTheme,
-  ThemeProvider,
-} from "@react-navigation/native";
+
 import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect, useState } from "react";
-import { Slot, usePathname } from "expo-router";
+import { Slot, Stack, usePathname } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { Fab, FabIcon } from "@/components/ui/fab";
 import { MoonIcon, SunIcon } from "@/components/ui/icon";
 import { GluestackUIProvider } from "@/components/ui/gluestack-ui-provider";
-
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import { ToolProvider } from "@/context/tool-context";
+import { FavoriteToolProvider } from "@/context/favorite-context";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
@@ -44,16 +44,21 @@ function RootLayoutNav() {
   };
 
   return (
-    <GluestackUIProvider mode={colorMode}>
-      <ThemeProvider value={colorMode === "dark" ? DarkTheme : DefaultTheme}>
-        <Slot />
-        {pathname === "/" && (
-          <Fab onPress={toggleColorMode} className="m-6" size="lg">
-            <FabIcon as={colorMode === "dark" ? MoonIcon : SunIcon} />
-          </Fab>
-        )}
-      </ThemeProvider>
-      <StatusBar style={colorMode === "dark" ? "light" : "dark"} />
-    </GluestackUIProvider>
+    <GestureHandlerRootView>
+      <GluestackUIProvider mode={colorMode}>
+        <SafeAreaProvider>
+          <ToolProvider>
+            <FavoriteToolProvider>
+              <Stack screenOptions={{ headerShown: false }}>
+                <Stack.Screen name="index" />
+
+                <Stack.Screen name="(tab1)" options={{ headerShown: false }} />
+              </Stack>
+            </FavoriteToolProvider>
+          </ToolProvider>
+        </SafeAreaProvider>
+        <StatusBar style={colorMode === "dark" ? "light" : "dark"} />
+      </GluestackUIProvider>
+    </GestureHandlerRootView>
   );
 }

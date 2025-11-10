@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { SafeAreaView, View, Image } from "react-native";
+import { View } from "react-native";
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -17,8 +17,8 @@ const WelcomeScreen = () => {
     rotation.value = withRepeat(withTiming(360, { duration: 1000 }), -1, false);
 
     const timer = setTimeout(() => {
-      router.push("/home");
-    }, 5000);
+      router.push("/(tab1)/home");
+    }, 2000);
 
     return () => clearTimeout(timer);
   }, [rotation, router]);
@@ -28,7 +28,7 @@ const WelcomeScreen = () => {
   }));
 
   return (
-    <SafeAreaView className="flex-1 bg-background-0 justify-center items-center px-5">
+    <View className="flex-1 bg-background-0 justify-center items-center px-5">
       <View className="justify-center items-center">
         <View
           style={{
@@ -56,7 +56,7 @@ const WelcomeScreen = () => {
 
           {/* Logo */}
           <Animated.Image
-            source={require("@/assets/images/logo.jpg")}
+            source={require("@/assets/images/logo.png")}
             style={{
               width: 150,
               height: 150,
@@ -66,16 +66,8 @@ const WelcomeScreen = () => {
             entering={FadeInUp.delay(500).duration(1000)}
           />
         </View>
-
-        {/* Text */}
-        <Animated.Text
-          className="uppercase text-center font-medium text-info-500 mt-8"
-          entering={FadeInUp.delay(1500).duration(1000)}
-        >
-          clean energy for the future
-        </Animated.Text>
       </View>
-    </SafeAreaView>
+    </View>
   );
 };
 
