@@ -31,22 +31,19 @@ Giao diện mobile với NativeWind và UI hiện đại.
 
 🚀 Cài đặt dự án
 1. Clone repository
-git clone https://github.com/Ushio12345/Ushio12345-MMA301-ART-TOOLS.git
-cd Ushio12345-MMA301-ART-TOOLS
+- git clone https://github.com/Ushio12345/Ushio12345-MMA301-ART-TOOLS.git
+- cd Ushio12345-MMA301-ART-TOOLS
 
 2. Cài đặt dependencies
-npm install
+- npm install
 
 
 Hoặc dùng yarn:
 
-yarn install
-
-
-Lưu ý: Đảm bảo không commit file .env và node_modules vào repo.
+- yarn install
 
 3. Chạy ứng dụng
-npx expo start hoặc npm start
+- npx expo start hoặc npm start
 
 
 Sau đó chọn:
