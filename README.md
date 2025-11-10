@@ -1,82 +1,72 @@
-MMA - ART TOOL
+# 🎨 MMA - ART TOOL
 
-Dự án MMA - ART TOOL được phát triển bằng React Native, sử dụng Expo, Gluestack UI, và NativeWind. Dự án cho phép người dùng xem danh sách các tool, đánh dấu yêu thích, tìm kiếm và lọc theo loại tool.
+Dự án **MMA - ART TOOL** được phát triển bằng **React Native**, sử dụng **Expo**, **Gluestack UI**, và **NativeWind**. Ứng dụng cho phép người dùng:
 
-📂 Cấu trúc dự án
-mma/
-├─ assets/             # Hình ảnh và tài nguyên
-├─ app/                # Screens, navigation
-├─ components/         # Các component UI
-├─ constants/          # Các hằng số, enums
-├─ context/            # React Context (Favorites, Booking)
-├─ services/           # API hoặc dữ liệu mock
-├─ mock-data.js        # Dữ liệu mẫu cho các tool
-├─ package.json
-└─ README.md
+- Xem danh sách các tool.
+- Đánh dấu tool yêu thích.
+- Tìm kiếm và lọc tool theo loại.
 
-⚡ Tính năng chính
-
-Hiển thị danh sách tool từ mock-data.js.
-
-Lọc tool theo loại hoặc tìm kiếm theo tên.
-
-Đánh dấu tool là yêu thích và lưu vào AsyncStorage.
-
-Quản lý state Favorites bằng React Context.
-
-Giao diện mobile với NativeWind và UI hiện đại.
+---
 
 
 
 
-🚀 Cài đặt dự án
-1. Clone repository
+
+
+
+## ⚡ Tính năng chính
+
+- 🚀 **Hiển thị danh sách:** Xem danh sách các tool từ `mock-data.js`.
+- 🔍 **Tìm kiếm & Lọc:** Tìm kiếm tool theo tên hoặc lọc theo loại.
+- ⭐️ **Yêu thích:** Đánh dấu tool yêu thích và lưu trữ local bằng AsyncStorage.
+- ⚛️ **Quản lý State:** Quản lý trạng thái Favorites bằng React Context.
+- 📱 **Giao diện hiện đại:** Mobile responsive với NativeWind và Gluestack UI.
+
+---
+
+## 📚 Công nghệ sử dụng
+
+- **React Native:** Framework chính.
+- **Expo:** Môi trường phát triển và build app.
+- **Gluestack UI:** Bộ thư viện component UI hiện đại.
+- **NativeWind:** Tailwind CSS trong React Native.
+- **React Context:** Quản lý state toàn cục (Favorites).
+- **AsyncStorage:** Lưu trữ dữ liệu local (danh sách yêu thích).
+
+---
+
+
+
+
+## 🚀 Cài đặt và Chạy dự án
+
+### 1. Clone Repository
+
+```bash
 git clone https://github.com/Ushio12345/Ushio12345-MMA301-ART-TOOLS.git
 cd Ushio12345-MMA301-ART-TOOLS
+2. Cài đặt Dependencies
+Sử dụng npm:
 
-2. Cài đặt dependencies
+
+Copy code
 npm install
 
-
-Hoặc dùng yarn:
-
-yarn install
-
-
-Lưu ý: Đảm bảo không commit file .env và node_modules vào repo.
-
 3. Chạy ứng dụng
-npx expo start hoặc npm start
+npx expo start
+Hoặc:
+npm start
+Sau đó, quét mã QR bằng Expo Go, hoặc chọn:
 
+a mở trên Android Emulator hoặc thiết bị thật
 
-Sau đó chọn:
+i mở trên iOS simulator
 
-a để mở Android
+w mở trên Web
 
-i để mở iOS simulator
+🔧 Quản lý trạng thái (Favorites)
+Context: State được quản lý toàn cục qua FavoritesContext.
 
-w để mở trên web
+Lưu trữ: Dữ liệu được lưu trong AsyncStorage để giữ danh sách yêu thích giữa các phiên sử dụng.
 
-Dùng Expo Go trên điện thoại để quét QR code và chạy app.
-
-🔧 Quản lý trạng thái yêu thích
-
-Favorites được lưu trong AsyncStorage.
-
-State được quản lý qua FavoritesContext.
-
-Bạn có thể dễ dàng thêm/remove tool yêu thích, filter danh sách theo favorite = true.
-
-📚 Thư viện sử dụng
-
-React Native: Framework mobile
-
-Expo: Chạy và build app nhanh
-
-Gluestack UI: Component UI hiện đại
-
-NativeWind: Tailwind cho React Native
-
-AsyncStorage: Lưu trữ dữ liệu local
-
-React Context: Quản lý state toàn cục
+Chức năng: Thêm/Xóa tool khỏi danh sách yêu thích, lọc danh sách tool chỉ hiển thị các mục đã yêu thích.
